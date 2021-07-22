@@ -1,16 +1,18 @@
 ---
 layout: page
-title: About me
-subtitle: Why you'd want to go on a date with me
+title: About
+subtitle: What can you expect from looking around this blog?
 ---
 
-My name is Inigo Montoya. I have the following qualities:
+Hello...!
 
-- I rock a great mustache
-- I'm extremely loyal to my family
+Welcome to my jekyll blog.
 
-What else do you need?
+This blog is to record my thoughts and experiences in life.
 
-### My story
+There are 3 categories that I will generally focus on:
+ - general: topics that are related to maybe... life?
+ - tech: topics that I've used and what I think about them... (they will not be manuals or guides)
+ - random: topics that just happen to be in my head at the time of writing 
 
-To be honest, I'm having some trouble remembering right now, so why don't you just watch [my movie](https://en.wikipedia.org/wiki/The_Princess_Bride_%28film%29) and it will answer **all** your questions.
+ Yeah... well, I am interested in Data Engineering, Backend Development, and Networks
