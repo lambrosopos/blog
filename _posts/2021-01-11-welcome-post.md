@@ -2,7 +2,8 @@
 layout: post
 title: "Welcome to the Blog!"
 date: 2021-01-11 21:00:00 +0900
-categories: General
+tags: General
+subtitle: Welcome to my blog!
 ---
 
 Welcome to my blog!

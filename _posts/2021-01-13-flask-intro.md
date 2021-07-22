@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 내가 아는 Flask
-categories: Tech
+tags: Tech
 ---
 
 # 소개
