@@ -2,7 +2,7 @@
 layout: post
 title: About Django
 date: 2021-07-07
-categories: tech
+tags: tech
 ---
 
 ## Django

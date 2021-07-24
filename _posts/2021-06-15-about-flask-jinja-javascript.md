@@ -2,7 +2,7 @@
 layout: post
 title: Flask, Jinja, Javascript
 date: 2021-06-15
-categories: random
+tags: random
 ---
 
 ## Flask, Jinja, Javascript

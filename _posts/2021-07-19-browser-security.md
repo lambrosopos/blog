@@ -2,7 +2,7 @@
 layout: post
 title: About Browser Security
 date: 2021-07-19
-categories: tech, hacking, security
+tags: tech, hacking, security
 ---
 
 # Browser Security Sandbox
