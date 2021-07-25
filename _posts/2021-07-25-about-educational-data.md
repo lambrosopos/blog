@@ -2,6 +2,7 @@
 layout: post
 title: About Educational Data
 date: 2021-07-25
+subtitle: Dealing with Educational Data
 tags: tech, education
 ---
 
