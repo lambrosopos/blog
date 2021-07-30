@@ -40,3 +40,16 @@ Pretty much similar to MySQL with some extensions.
 For example, "views" allow complex queries to store results of a query... which allows subsequent queries can use as a table.
 
 Allows you to specify how data is stored and partitioned.
+
+## Example HiveQL
+
+```
+CREATE VIEW topMovieIDs AS
+SELECT movieID, count(movieID) AS ratingCount
+FROM ratings
+GROUP BY movieID
+ORDER BY ratingsCount DESC;
+
+SELECT n.title, ratingCount
+FROM topMovieIDs t JOIN movie_names m ON t.movieID = m.movieID;
+```
