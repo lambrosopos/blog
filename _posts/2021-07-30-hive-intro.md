@@ -41,7 +41,7 @@ For example, "views" allow complex queries to store results of a query... which 
 
 Allows you to specify how data is stored and partitioned.
 
-## Example HiveQL
+## Example
 
 ```
 CREATE VIEW topMovieIDs AS
@@ -52,4 +52,21 @@ ORDER BY ratingsCount DESC;
 
 SELECT n.title, ratingCount
 FROM topMovieIDs t JOIN movie_names m ON t.movieID = m.movieID;
+```
+
+after running the above example, you have a view created with this code.
+
+Thus if you execute this again, an error will occur since the view already exists.
+
+Thus you can change the code to the following
+
+```
+CREATE VIEW IF NOT EXISTS topMovieIDs AS
+...
+```
+
+Or simply delete the view thereafter with
+
+```
+DROP VIEW topMovieIDs;
 ```
