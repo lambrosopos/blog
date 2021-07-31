@@ -18,7 +18,7 @@ In the act of handling data transfer (import/export), sqoop actually kicks off M
 
 You can connect to the appropriate database and actually move the table straight into Hive directly. Also along with the below code, you can use a '-m' to specify mappers.
 
-below code shows how to move data from database to hadoop (hdfs)
+below code shows how to move data from database to hadoop (hdfs). Also, you must grant privileges to the appropriate user that is approaching the database with sqoop.
 
 ```
 $ sqoop import --connect jdbc:mysql://localhost/movielens --driver com.mysql.jdbc.Driver --table movies
