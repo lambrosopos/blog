@@ -3,6 +3,7 @@ layout: post
 title: DE Journey
 date: 2021-06-14
 tags: random tech
+subtitle: 그냥 헛소리
 ---
 
 ## 데이터 엔지니어링의 길에서...
