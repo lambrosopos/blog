@@ -3,6 +3,7 @@ layout: post
 title: Web Scraping vs Web Crawling
 date: 2021-1-19
 tags: random
+subtitle: Scraping vs Crawling
 ---
 
 ## Previous Thoughts
