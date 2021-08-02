@@ -3,6 +3,7 @@ layout: post
 title: Flask, Jinja, Javascript
 date: 2021-06-15
 tags: random
+subtitle: 그냥 생각 끄적임
 ---
 
 ## Flask, Jinja, Javascript
