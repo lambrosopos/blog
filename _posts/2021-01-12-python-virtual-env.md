@@ -1,8 +1,8 @@
 ---
 layout: post
 title: Python Virtual Environment
-tags: Tech
 subtitle: 파이썬 가상환경을 왜 써야할까...?
+tags: Tech
 ---
 
 # 소개
