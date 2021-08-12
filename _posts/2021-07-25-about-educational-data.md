@@ -2,8 +2,8 @@
 layout: post
 title: About Educational Data
 date: 2021-07-25
-tags: tech, education
 subtitle: Dealing with Educational Data
+tags: tech, education
 ---
 
 # My thoughts on Educational Data
