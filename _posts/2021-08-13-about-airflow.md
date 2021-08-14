@@ -20,6 +20,16 @@ As already mentioned above, airflow can be used with python. Making it easier to
 
 Basically they are tools that can be used like libraries.
 
+### Operators vs Tasks
+
+From a user standpoint, a task is not much different than an operator.
+
+However, from an engineering point of view, these two are different. Although they may seem the same in terms of executing certain steps, they are different in terms of their objectives and actions.
+
+An operator is a single step of code execution. And a task encompasses such operator. This means that a single task is a single step but within this task, the operator is the actual executor. Furthermore, a task shows and manages states of each step. Meaning that the state of each step is mainly managed by the task while the operator actually executes and outputs the state.
+
+Thus, from a user standpoint, where they are able to observe DAG runs, a task is not much different than an operator since they can not differentiate such difference because they only get to see the output.
+
 ## DAG
 
 Directed Acyclic Graph is the form of workflow airflow uses. Thinking it as a graph is helpful, except for the fact that there is no circular flow. In other words, it is a one-way road except for the fact that multiple nodes can connect to one and vice versa.
