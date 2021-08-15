@@ -43,3 +43,9 @@ Unlike what some people may think, airflow itself is not an ETL tool. It is only
 One can use code to organize and construct code for ETL process which means that airflow when used in the right situation can be quite powerful.
 
 By managing workflows, airflow is able to schedule itself in intervals or in conditions, allowing periodic runs while being able to keep the logs of all such runs.
+
+# Main Components
+
+In airflow, there are three main components. They are the airflow scheduler, airflow workers, airflow webserver. The scheduler is what keeps the DAGs running at specified intervals and is able to backfill, keep track of tasks run etc. The worker is the actual executer that works with code. It executes the desired behavior when given tasks with a queue. And lastly the airflow webserver is the web UI made with flask, a python web application framework, that allows users to interact with it. Allowing them to manage, view, and operate DAGs.
+
+However, the web UI doesn't allow the creation of DAGs. They are only able to manage what already exists in the 'dags' folder.
