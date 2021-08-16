@@ -49,3 +49,15 @@ By managing workflows, airflow is able to schedule itself in intervals or in con
 In airflow, there are three main components. They are the airflow scheduler, airflow workers, airflow webserver. The scheduler is what keeps the DAGs running at specified intervals and is able to backfill, keep track of tasks run etc. The worker is the actual executer that works with code. It executes the desired behavior when given tasks with a queue. And lastly the airflow webserver is the web UI made with flask, a python web application framework, that allows users to interact with it. Allowing them to manage, view, and operate DAGs.
 
 However, the web UI doesn't allow the creation of DAGs. They are only able to manage what already exists in the 'dags' folder.
+
+# Scheduling
+
+In order to understand scheduling in airflow, one needs to understand that it is interval based. Basically, a task executes with 'intervals'. For example, upon scheduling a task at Jan 1, 2021 with a daily interal, that first task that runs is not at Jan 1, 2021. It is actually on 00:00, Jan 2, 2021. That is because for airflow a task executes at the first moment after the last interval. It may seem strange at first but this execution keeps track of the 'interval' it represents.
+
+Thus, a task run at Jan 2, 2021 00:00 represents the interval of 'daily' meaning from 00:00 Jan 1, 2021 to 23:59 Jan 1, 2021.
+
+This is different from just cronjobs. Cron operates with a point time scheduling. Meaning that if you want to run something at 00:00 Jan 2, 2021 it runs at that specified time. The advantage of interval scheduling is that one knows the start and end of the time a certain task covers. While for a cronjob, you don't really know whether a task run at 00:00 Jan 2, 2021 represents a 6 hour worth of task, 12 hour worth of task etc. A simple time at which it is run is all the information it gives.
+
+Furthermore, with datetime timedelta parameter in python, airflow can schedule tasks based on X amount of time. For example once per 3 days, every 3 week, every 6 hours etc. This is pretty hard to simulate in a cronjob since you have to pinpoint the time the job runs. Even if one manages a once per 3 days for a given month, upon moving on to the next month, it may not synchronize properly with given intentions. For example, if the last task is run at Jan 31, 2021, the next task will be run at Feb 1, 2021. Since for a cronjob, a month is reset. So one may have to implement extended measures to take care of such discrepencies.
+
+
