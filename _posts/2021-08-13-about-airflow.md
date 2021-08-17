@@ -60,4 +60,14 @@ This is different from just cronjobs. Cron operates with a point time scheduling
 
 Furthermore, with datetime timedelta parameter in python, airflow can schedule tasks based on X amount of time. For example once per 3 days, every 3 week, every 6 hours etc. This is pretty hard to simulate in a cronjob since you have to pinpoint the time the job runs. Even if one manages a once per 3 days for a given month, upon moving on to the next month, it may not synchronize properly with given intentions. For example, if the last task is run at Jan 31, 2021, the next task will be run at Feb 1, 2021. Since for a cronjob, a month is reset. So one may have to implement extended measures to take care of such discrepencies.
 
+# Dockerizing Operators
 
+Why would you want to dockerize operators? Why not just write out python code and use a single python file for a DAG? It obviously needs more work and cooperation to orchestrate such behavior.
+
+However, containerizing operators actually has some advantages. For one, the dependencies may differ from one operator to another. Meaning that while executing operators, one may have to use different versions of certain libraries and it may be hard managing such operator dependencies.
+
+So if one only has to use docker operator, it is much simpler since within the execution of each docker operator, one can specify the needed versions separately.
+
+Another advantage is a uniform approach to running different tasks. If one has to use different operators, they have to be able to keep track of each operator usage and the interface. However, by using a single docker operator, one only needs to know how this operator handles tasks and debug each operator separately.
+
+Finally, it improves testability. Since each operator is run at different containers, they are able to have their own development lifecycles, meaning that they can be tested on its own. Meaning that testing dependencies are less required.
