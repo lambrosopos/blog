@@ -71,3 +71,9 @@ So if one only has to use docker operator, it is much simpler since within the e
 Another advantage is a uniform approach to running different tasks. If one has to use different operators, they have to be able to keep track of each operator usage and the interface. However, by using a single docker operator, one only needs to know how this operator handles tasks and debug each operator separately.
 
 Finally, it improves testability. Since each operator is run at different containers, they are able to have their own development lifecycles, meaning that they can be tested on its own. Meaning that testing dependencies are less required.
+
+# Cloud Deployment
+
+To deploy airflow to cloud, there are various strategies to consider or use. For one, one has to be familiar with specific cloud service providers - AWS, GCS, Azure etc. This is because each provider differs in services and usage.
+
+If deploying to AWS, one can use simple AWS Glue, AWS Athena and AWS S3 to simply manage the services. Basically use AWS Glue to manage the crawling and processing (ETL), save them to S3 then query them from AWS Athena by defining the S3 object schema. Then you can save the resulting file to S3 again.
