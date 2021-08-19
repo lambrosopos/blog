@@ -79,3 +79,15 @@ To deploy airflow to cloud, there are various strategies to consider or use. For
 If deploying to AWS, one can use simple AWS Glue, AWS Athena and AWS S3 to simply manage the services. Basically use AWS Glue to manage the crawling and processing (ETL), save them to S3 then query them from AWS Athena by defining the S3 object schema. Then you can save the resulting file to S3 again.
 
 Another example is by using ECS, elastic container service. That is, you can use the ECR (elastic container registry), Fargate along with tasks and services provided within ECS. Also, by setting up a separate AWS RDS postgres database (or other RDBMS) you can organize another form of airflow deployment on AWS. The fact is one has to take care of DAG storage, Log storage, and metadata database for the storage/database aspect. And for the airflow worker, flower, scheduler, webserver, redis you can base them off from a single image (for eg. docker image). Make them into containers and create a ECS task for each container. By the way, a task in a ECS cluster can be thought of as a docker-compose (from my understandings). And by setting up services on ECS, you can execute these 'tasks'.
+
+## Deployment Experience Log
+
+With the help of 'Designing Data Pipelines with Apache Airflow' and some medium blogs, I managed to gather the courage to try a new tech stack on AWS. Namely, ECS. The first difficulty was in understanding what ECS is comprised of.
+
+ECS is basically like kubernetes except unlike k8s you don't have to manage settings and such as much. Inside a ECS cluster, there are services. These are basically containers in execution. Thus, one can specify what and when these services are run. And within these services are tasks. Tasks are basically like a docker-compose file. A task is a group of containers. It manages what image to base off from, and what containers it should be running along with optional port mappings, environment settings, VPC etc.
+
+The above paragraph mentioned images. They are basically container images. Simply put, docker images. There is a service called ECR, which allows one to store and manage these images. If you have AWS CLI, you can even upload them directly.
+
+I was stuck at the load balancer part. The problem after setting up ECS, ECR, tasks, services etc., was that I couldn't get my head wrapped around VPCs and how I could connect a Load Balancer to an ECS service.
+
+The second problem was in understanding AWS Fargate. Fargate is "a serverless compute engine" which allows users to use the minimum required resources. Unlike an EC2, you can use Fargate to have a running compute engine when you need it, keeping costs and resources lower.
