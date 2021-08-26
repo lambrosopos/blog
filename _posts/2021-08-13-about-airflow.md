@@ -91,3 +91,27 @@ The above paragraph mentioned images. They are basically container images. Simpl
 I was stuck at the load balancer part. The problem after setting up ECS, ECR, tasks, services etc., was that I couldn't get my head wrapped around VPCs and how I could connect a Load Balancer to an ECS service.
 
 The second problem was in understanding AWS Fargate. Fargate is "a serverless compute engine" which allows users to use the minimum required resources. Unlike an EC2, you can use Fargate to have a running compute engine when you need it, keeping costs and resources lower.
+
+### Docker-compose
+
+Deploying airflow with docker is quite easy since the airflow documentation has a simple steps you can follow.
+
+The site is [here](https://airflow.apache.org/docs/apache-airflow/stable/start/docker.html). They actually have instructions that uses a docker compose file.
+
+So you 'curl' the file and simply start it after `docker-compose up airflow-init` and `docker-compose up`. If you get an error while setting up databases related to UID or GID, you have to make sure you made three directories in the same folder with the compose file: `logs`, `dags`, and `plugins`. Then you have to create an `.env` file that has `"AIRFLOW_UID=$(id -u)\nAIRFLOW_GID=0"` or simply follow the page and enter the commands.
+
+With docker-compose, I actually just created an AWS EC2 instance with SSH ports and HTTP ports made available and put it up there.
+
+My EC2 was Ubuntu 20.04, size t2.medium because I tested it locally and found you need at least 2~3 gb ram to run the entire docker-compose file. Around 4 CPU is OK if you don't have much DAGs. You should make sure that the airflow webserver, scheduler, workers have enough CPU and RAM. Also Redis is included used by `flower`. So you might want to either get higher RAM for EC2 or separate the instance for Redis connection.
+
+For the airflow metadata database, I chose to create an AWS RDS postgres free-tier instance since as I already mentioned before, I don't have much DAGs.
+
+The downside of using an EC2 instance is that you can't control the RAM and CPU separately. And resources aren't elastic in terms of the instance themselves.
+
+Another downside of running a docker-compose is if you have a deployment cycle that restarts the docker containers periodically, you will have to start either all the related containers or certain containers.
+
+For me, I simply created a github repository for DAG storage, docker-compose file and linked a webhook to jenkins that deploys the repository contents to the AWS EC2 through SSH file publishing.
+
+It wasn't hard building up the CI/CD pipelines since I didn't have any tests or have a health check during deployment. Which means that one wrong config in the repo might end up as a disaster...
+
+All in all, I think for simple deployment, this cycle is enough, given that one separates DAGs from the webserver.
