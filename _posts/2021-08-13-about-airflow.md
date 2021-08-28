@@ -115,3 +115,7 @@ For me, I simply created a github repository for DAG storage, docker-compose fil
 It wasn't hard building up the CI/CD pipelines since I didn't have any tests or have a health check during deployment. Which means that one wrong config in the repo might end up as a disaster...
 
 All in all, I think for simple deployment, this cycle is enough, given that one separates DAGs from the webserver.
+
+## On AWS MWAA
+
+AWS has a Managed Workflow Apache Airflow similar to GCP Google Cloud Composer. However, the pricing isn't quite great... hence the reason I moved to AWS EC2 with docker compose. Another problem is that one can't control the 'inner' parts of this service for example the database, logs etc. They are all managed by the AWS service since it is afterall a 'managed' service.
