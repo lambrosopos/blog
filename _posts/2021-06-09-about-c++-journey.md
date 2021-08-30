@@ -2,8 +2,8 @@
 layout: post
 title: About C++ Journey
 date: 2021-06-09
-tags: random
 subtitle: C++ from a python standpoint
+tags: random
 ---
 
 ## C++ Journey
