@@ -35,5 +35,3 @@ With these settings, I got an EC2 instance running with 4gb RAM and started dock
 Then, I decided to store the logs remotely on S3. So that was the next step. One of my colleagues managed to setup a remote logging on S3 by touching the airflow.cfg file (which should be edited and applied in airflow containers).
 
 That's it. Quite simple actually, now if you don't have a HTTPS... which is probably going to be my next step... you should update the inbound network settings for the security group connected to EC2 and match it with the ports on docker-compose.yaml file (or you can edit the yaml so that the webserver listens on 80 or 8080).
-
-
