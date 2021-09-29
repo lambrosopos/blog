@@ -26,3 +26,23 @@ Then on the 'extra' menu, paste in the AWS access key id and secret access key i
 That's it!
 
 Then you get to use this connection with the connection id you entered.
+
+## GCP
+
+For a google cloud platform, there are tons of services one can use. Unlike AWS where one only needs an AWS IAM account or role to connect, for GCP, you need a service account but also the appropriate API and services made available for a project. Take google sheets for example. It's actually not part of Google Cloud Platform, per say, until you make this service available in your project by enabling APIs and services.
+
+But that's not all. If you are trying to get a service account of a particular project to access a google sheet that is private, you need to include the service account email to the 'share' component. So unlike AWS, a Google Project Service Account isn't all. You need to allocate and enable the services you need as well as give appropriate access to the account that will be using such APIs or services. Surprisingly, you actually need something called 'scopes' to actually enable the service account connect id to perform actions. For example for Google Sheets there are several scopes you can chose from.
+
+ - https://www.googleapis.com/auth/spreadsheets.readonly
+ - https://www.googleapis.com/auth/spreadsheets	
+ - https://www.googleapis.com/auth/drive.readonly	
+ - https://www.googleapis.com/auth/drive.file	
+ - https://www.googleapis.com/auth/drive	
+
+ In the above scopes, you can chose whether the connecting service account only has a 'readonly' access so as to limit what it can do.
+
+ To setup GCP account, you need to create the service account then gain the 'credentials.json' There are several options one can authenticate GCP account. The simplest way in my opinion is to enter this credentials.json contents into 'Keyfile JSON' and enter the scopes in the 'Scopes' section. One thing to note for the scopes section is that each scope is separated with commas. But you don't need to wrap quotation marks around the scopes. That will result in misreading the scope and hence your gcp connection will most likely not work. I know this because I spent 3 hours trying to figure out what went wrong... only to find that I had to erase my double quotation marks ("") surrounding each scope.
+
+# Conclusion
+
+Well... this was a very short post about my own experience as well as a simple text guide (simple, not detailed) for future reference. Wish you all luck!
