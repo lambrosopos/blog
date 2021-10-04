@@ -30,6 +30,14 @@ I still need to figure out how I will store the data. I will probably go around 
 
 This will probably be the hardest part for me since I haven't used my algorithm skills for a while and am also a little rusty on my advanced data structures since I didn't get to use them for some time after starting work. I would like to develop a ranking system with the help of deep learning of machine learning, since it would be hard for myself to simply come up with a pattern that is common among 'good' websites.
 
+# Research
+
+I am currently performing research on how to actually conduct this big project. I bought some books that will help like 'deep learning for search engines', 'web crawling and scraping with python', 'elasticsearch'. Whether this search engine's search functionality will be made with elasticsearch's engine, or a new engine with some deep learning is a question I will need to answer in the future. For now, scrapy is the topic I am working on to see how to continue crawling throughout the web.
+
+Since I need more than just a simple crawler that goes through certain domains, I am wondering what methods I can use. Also, I'm trying to look into apache lucene since Elasticsearch is also related to this apache project.
+
+The side project search engine will be named 'ankylos' after the dinosaur Ankylosaurus.
+
 # Conclusion
 
 Well, that's it for my side project overview. I started a repo on github and am continuing to research about this topic. In the long run, I would like to be able to host my own search engine somewhere and perhaps make it open source...? I still haven't figured out the details.
