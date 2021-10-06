@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Making Search Engine
-date: 2021-09-24
+date: 2021-09-30
 subtitle: starting new side project
 tags: fun, side-project, python, search-engine
 ---
