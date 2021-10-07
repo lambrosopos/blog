@@ -75,7 +75,7 @@ It is quite hard to debug scrapy since it has to crawl all these websites. Even 
 
 There is this image from the book I'm reading on Python Web Scraping and Crawling. 
 
-![scrapy-structure]({% post_images/scrapy-structure.jpg %})
+![scrapy-structure](post_images/scrapy-structure.jpg)
 
 Although it is asynchronous in sending requests and getting urls etc., one thing to be cautious is when parsing, or processing data with pipelines and such, the synchronous tasks such as connecting to databases, inserting or executing queries on databases can block the process and slow the entire process down.
 
