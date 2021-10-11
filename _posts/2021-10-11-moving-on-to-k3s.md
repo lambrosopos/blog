@@ -26,6 +26,43 @@ Personally, there is a person I take advice from for raspberry adventures and pr
 
 Although made last year, his video on [Raspberry Pi Cluster Ep 3](https://youtu.be/N4bfNefjBSw) is really good. Actually it's a series and quite helpful.
 
+### SSH Key and Copying them Over
+
+To enable ssh keys and not passwords (for 'better' security), it's not that complicated. You need a file that basically tells each other that they are friends. 
+
+To generate this file, you can execute
+
+```sh
+$ ssh-keygen -t rsa
+```
+
+rsa is the encryption method. There are different methods and other options as well so be sure to check them out.
+
+Then, copy them over to individual servers with 
+
+```sh
+$ ssh-copy-id -i <path to generated file> <username>@<host of server>
+```
+
+An example could be
+
+```sh
+$ ssh-copy-id -i ~/.ssh/id_rsa ubuntu@192.168.0.62
+```
+
+After that, check to make sure it works by simply
+
+```sh
+$ ssh <username>@<host of server>
+```
+
+or
+
+```sh
+$ ssh 'ubuntu@192.168.0.62'
+```
+
+
 ## Next steps
 
 Unfortunately, rancher's repository containing Ansible playbooks introduced in Jeff Gerling's video is nowhere to be seen now. So it means building a K3S cluster from scratch.
