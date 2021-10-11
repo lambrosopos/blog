@@ -68,3 +68,31 @@ $ ssh 'ubuntu@192.168.0.62'
 Unfortunately, rancher's repository containing Ansible playbooks introduced in Jeff Gerling's video is nowhere to be seen now. So it means building a K3S cluster from scratch.
 
 That's what I'm currently doing. Mainly getting reference from the official site with its Quick Start Guide. 
+
+## Progress and successful first k3s setup
+
+After some tinkering and following some instructions, I managed to hook up my 3 raspberry pis to one k3s cluster. The repository I used for setting up the k3s environment was from https://github.com/k3s-io/k3s-ansible. Where the author has set up ansible playbooks for easy installation and preparation.
+
+Then I followed Geerling and installed a monitoring cluster with https://github.com/carlosedp/cluster-monitoring. Thanks calosedp really for setting up a monitoring cluster with experimental grafana and etc. for ARM64 architectures... really appreciate it.
+
+And that was it! Well, I did have some trouble with pods going down and two nodes being 'NotReady' state.
+
+But did some debugging and restarting the nodes.
+
+For debugging, you can use
+
+```
+$ kubectl describe <node name>
+```
+
+if you need help with node names use this command
+
+```
+$ kubectl get nodes -n <name of cluster>
+```
+
+For me, it was some address was already in use. I tried some different things like exiting the process, firewalls etc. But after a hard reset, it seemed to work.
+
+# Conclusion
+
+Kubernetes is a great piece of technology I guess. If the concept is well understood and used wisely with proper monitoring and such, I believe that although it may not be a silver bullet, it is quite a feat. Running a cluster with raspberry pis? Seriously, who would have thought. Anyways, the next step is to now build my own containers for my crawler server and get into the messy parts now.
